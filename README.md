@@ -29,47 +29,51 @@ Each `atlas-<agent>` plugin ships the same surface:
 - Commands: `/atlas:discover`, `/atlas:mine-processes`, `/atlas:mine-data`, `/atlas:collect-nuances`.
 - The Atlas MCP server, wired in natively.
 
-### Babysitter-helper agents
+Installation comes in two shapes: Claude Code installs via a Claude plugin marketplace, and every other agent ships its own npm CLI.
 
-Install any of these with the same two lines, swapping in the install key from the table:
+### Claude Code (plugin marketplace)
 
-```bash
-npm install -g @a5c-ai/babysitter
-babysitter harness:install-plugin <key>
-```
-
-| Agent | Repo | Install key |
-|-------|------|-------------|
-| Claude Code | https://github.com/a5c-ai/atlas-claude | `claude-code` |
-| Codex | https://github.com/a5c-ai/atlas-codex | `codex` |
-| Cursor | https://github.com/a5c-ai/atlas-cursor | `cursor` |
-| GitHub Copilot | https://github.com/a5c-ai/atlas-github-copilot | `github-copilot` |
-| pi | https://github.com/a5c-ai/atlas-pi | `pi` |
-| oh-my-pi | https://github.com/a5c-ai/atlas-omp | `oh-my-pi` |
-| OpenCode | https://github.com/a5c-ai/atlas-opencode | `opencode` |
-| OpenClaw | https://github.com/a5c-ai/atlas-openclaw | `openclaw` |
-| Antigravity CLI | https://github.com/a5c-ai/atlas-antigravity | `antigravity-cli` |
-| Genty | https://github.com/a5c-ai/atlas-genty | `genty` |
-
-For example, to install for Claude Code:
+Claude Code installs Atlas from a Claude plugin marketplace, not from npm:
 
 ```bash
-npm install -g @a5c-ai/babysitter
-babysitter harness:install-plugin claude-code
+claude plugin marketplace add a5c-ai/atlas-claude
+claude plugin install --scope user atlas@a5c.ai
 ```
 
-### Gemini CLI
+The marketplace is named `a5c.ai` and the plugin is named `atlas`, which is why the install target is `atlas@a5c.ai`.
 
-Gemini CLI uses its own installer, not the babysitter helper.
+- Repo: https://github.com/a5c-ai/atlas-claude
 
-- Repo: https://github.com/a5c-ai/atlas-gemini
+### Every other agent (per-agent npm CLI)
+
+Every other agent ships its own dedicated Atlas npm CLI. They all follow the same two-line shape, swapping in the package and bin from the table:
 
 ```bash
-npm install -g @a5c-ai/atlas-gemini-cli
-atlas-gemini-cli install --global
+npm install -g <package>
+<bin> install --global
 ```
 
-Then restart Gemini CLI to pick up the plugin.
+Each bin also supports `<bin> install --workspace [path]` to install into a specific workspace, and `<bin> uninstall` to remove the plugin.
+
+| Agent | Repo | npm package | Install command |
+|-------|------|-------------|-----------------|
+| Codex | https://github.com/a5c-ai/atlas-codex | `@a5c-ai/atlas-codex` | `atlas-codex install --global` |
+| Cursor | https://github.com/a5c-ai/atlas-cursor | `@a5c-ai/atlas-cursor` | `atlas-cursor install --global` |
+| Gemini CLI | https://github.com/a5c-ai/atlas-gemini | `@a5c-ai/atlas-gemini-cli` | `atlas-gemini-cli install --global` |
+| GitHub Copilot | https://github.com/a5c-ai/atlas-github-copilot | `@a5c-ai/atlas-github` | `atlas-github install --global` |
+| pi | https://github.com/a5c-ai/atlas-pi | `@a5c-ai/atlas-pi` | `atlas-pi install --global` |
+| oh-my-pi | https://github.com/a5c-ai/atlas-omp | `@a5c-ai/atlas-omp` | `atlas-omp install --global` |
+| OpenCode | https://github.com/a5c-ai/atlas-opencode | `@a5c-ai/atlas-opencode` | `atlas-opencode install --global` |
+| OpenClaw | https://github.com/a5c-ai/atlas-openclaw | `@a5c-ai/atlas-openclaw` | `atlas-openclaw install --global` |
+| Antigravity CLI | https://github.com/a5c-ai/atlas-antigravity | `@a5c-ai/atlas-antigravity-cli` | `atlas-antigravity-cli install --global` |
+| Genty | https://github.com/a5c-ai/atlas-genty | `@a5c-ai/atlas-genty` | `atlas-genty install --global` |
+
+For example, to install for Codex:
+
+```bash
+npm install -g @a5c-ai/atlas-codex
+atlas-codex install --global
+```
 
 ## Atlas MCP
 
